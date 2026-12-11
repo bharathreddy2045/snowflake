@@ -1,0 +1,22 @@
+# =====================================================================
+# pyproject.toml  -  Python packages for the CONTAINER runtime only
+# ---------------------------------------------------------------------
+# NOT needed for our default deploy (warehouse runtime + environment.yml).
+# Upload it only if you deploy with the container runtime (see the end
+# of 05_deploy_streamlit_app.sql).
+#
+# LEARNING NOTES
+#   pyproject.toml is the standard Python project file. In the container
+#   runtime, Snowflake reads [project].dependencies and installs those
+#   packages from PyPI when the app starts.
+#   ">=" sets a minimum version.
+# =====================================================================
+[project]
+name = "table-editor"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.40",
+    "pandas",
+    "snowflake-snowpark-python",
+]

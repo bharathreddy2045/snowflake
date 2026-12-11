@@ -1,0 +1,28 @@
+# =====================================================================
+# environment.yml  -  Python packages for the WAREHOUSE runtime
+# ---------------------------------------------------------------------
+# Upload this to @DB_ONE.SCHEMA_ONE.STREAMLIT_STAGE next to streamlit_app.py.
+#
+# LEARNING NOTES
+#   This is a conda environment file. In the warehouse runtime, Snowflake
+#   installs packages from its own Anaconda channel ("snowflake"), not
+#   from the internet.
+#   PIN THE STREAMLIT VERSION. Without a pin, the warehouse runtime can
+#   start an OLD Streamlit (1.22), which has no st.data_editor, and the
+#   app fails with:
+#     AttributeError: module 'streamlit' has no attribute 'data_editor'
+#   Pin syntax for conda:  - package=version   (single "=")
+#   Supported versions are listed in the Snowflake docs ("Supported
+#   versions of the Streamlit library in warehouse runtimes").
+#   If 1.51.0 is rejected on your account, try 1.50.0, 1.49.1 or 1.39.0.
+#
+#   Our code also imports: pandas, snowflake-snowpark-python
+#   (datetime and decimal are built into Python, so they aren't listed).
+# =====================================================================
+name: app_environment
+channels:
+  - snowflake
+dependencies:
+  - streamlit=1.51.0
+  - pandas
+  - snowflake-snowpark-python
